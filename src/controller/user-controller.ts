@@ -34,7 +34,7 @@ userController.get(
 userController.patch(
 	"/current",
 	validateWithSchema(UserValidation.UPDATE),
-	async (c) => {
+	async (c: Context<{ Variables: ApplicationVariables }>) => {
 		const user: User = c.get("user");
 		const request: UpdateUserRequest = await c.req.json();
 		const response: UserResponse = await UserService.update(user, request);

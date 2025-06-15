@@ -9,9 +9,13 @@ export const requestLogger: MiddlewareHandler = async (
 	next: Next
 ): Promise<void> => {
 	const id: string = uuid();
-	const url: string = c.req.url;
-	const method: string = c.req.method;
 	const start: number = Date.now();
+	const pathname: string = c.req.path;
+	const method: string = c.req.method;
+	const host: string = c.req.header("host") || "unknown";
+	const contentType: string = c.req.header("content-type") ?? "-";
+	const contentLength: string = c.req.header("content-length") ?? "-";
+	const protocol: string = c.req.header("x-forwarded-proto") ?? "http";
 
 	const ip: string =
 		c.req.header("x-forwarded-for") ||
@@ -19,17 +23,23 @@ export const requestLogger: MiddlewareHandler = async (
 		c.req.header("x-real-ip") ||
 		"unknown";
 
-	return requestContext.run({ requestId: id }, async () => {
+	return requestContext.run({ requestId: id }, async (): Promise<void> => {
 		c.set("requestId", id);
 		c.header("x-request-id", id);
-		log.info(`➡️ ${method} ${url} from ${ip}`);
+		log.debug(`==> REQUEST RECEIVE from ${ip}`);
+		log.debug(`==> ${method} ${pathname} ${host} ${protocol.toUpperCase()}`);
+		log.debug(`==> Host: ${host}`);
+		log.debug(`==> Content-Type: ${contentType}`);
+		log.debug(`==> Content-Length: ${contentLength}`);
 
 		try {
 			await next();
 		} finally {
 			const duration: number = Date.now() - start;
 			const status: number = c.res.status;
-			log.info(`✅ ${method} ${url} ${status} - ${duration}ms`);
+			log.info(
+				`<== REQUEST FINISH ${method} ${pathname} ${status} - ${duration}ms`
+			);
 		}
 	});
 };

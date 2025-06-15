@@ -7,7 +7,7 @@ const { combine, timestamp, printf, colorize, errors } = format;
 const logsFormat: Format = printf(
 	({ level, message, timestamp, stack }: TransformableInfo): string => {
 		const logMessage: unknown = stack || message;
-		const requestId = getRequestId() ?? " ".padEnd(36, " ");
+		const requestId = getRequestId() ?? "SQL".padStart(36, " ");
 		return `${timestamp}|[${level.toUpperCase().padEnd(5)}]|[${requestId}]|${logMessage}`;
 	}
 );

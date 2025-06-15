@@ -24,7 +24,7 @@ prismaClient.$on("info", (e: Prisma.LogEvent): void => {
 
 prismaClient.$on("query", (e: Prisma.QueryEvent): void => {
 	const sensitive: boolean = isSensitiveQuery(e.query);
-	log.debug(`SQL|Query: ${sensitive ? "[SENSITIVE QUERY HIDDEN]" : e.query}`);
-	log.debug(`SQL|Params: ${sensitive ? "[REDACTED]" : e.params}`);
-	log.debug(`SQL|Duration: ${e.duration} ms`);
+	log.debug(`Query: ${sensitive ? "[SENSITIVE QUERY HIDDEN]" : e.query}`);
+	log.debug(`Params: ${sensitive ? "[REDACTED]" : e.params}`);
+	log.debug(`Duration: ${e.duration} ms`);
 });

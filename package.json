@@ -8,6 +8,7 @@
 	"scripts": {
 		"dev": "bun run --hot src/main.ts",
 		"devv": "bun run --hot src/app.ts",
+		"bld": "bun build --compile --minify-whitespace --minify-syntax --target bun --outfile app ./src/main.ts",
 		"fc": "bunx prettier --write . && bunx eslint --fix . && bunx prettier --check . && bunx eslint .",
 		"mig": "rm -rf prisma/migrations && bunx prisma generate && bunx prisma migrate dev --name init"
 	},
