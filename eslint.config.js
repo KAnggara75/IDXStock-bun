@@ -4,7 +4,9 @@ import tsdoc from "eslint-plugin-tsdoc";
 import tseslint from "typescript-eslint";
 
 export default [
-	{ ignores: ["**/modules/index.js", "**/src-old/*.{js,mjs,cjs,ts}"] },
+	{
+		ignores: ["dist/**", "**/modules/index.js", "**/src-old/*.{js,mjs,cjs,ts}"],
+	},
 	{ files: ["**/src/*.{js,mjs,cjs,ts}"] },
 	{
 		plugins: {
