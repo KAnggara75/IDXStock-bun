@@ -1,30 +1,26 @@
 FROM oven/bun:alpine AS base
+WORKDIR /usr/app
 
 LABEL authors="KAnggara75"
 LABEL maintainer="kanggara75@gmail.com"
-
-WORKDIR /usr/app
 
 # install dependencies into temp directory
 # this will cache them and speed up future builds
 FROM base AS install
 WORKDIR /temp/prd
 
-# install with --production (exclude devDependencies)
 COPY . .
 
+# install with --production (exclude devDependencies)
 RUN bun install --frozen-lockfile --production
 
 RUN bunx prisma generate
 
 RUN bun build \
     --compile \
-    --minify-whitespace \
-    --minify-syntax \
-    --target bun \
-    --outfile app \
-    ./src/main.ts
-
+    --target=bun-linux-x64 \
+    ./src/main.ts \
+    --outfile app
 
 # copy production dependencies and source code into final image
 FROM base AS release
